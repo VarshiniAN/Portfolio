@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Navin Arumugam - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 40px rgba(0,0,0,0.2);
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header p {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav {
+            background: #2c3e50;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #3498db;
+        }
+
+        section {
+            padding: 60px 40px;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        h2 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3498db;
+            display: inline-block;
+        }
+
+        .objective {
+            font-size: 1.1em;
+            color: #555;
+            line-height: 1.8;
+            background: #e8f4f8;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+        }
+
+        .experience-item, .education-item, .project-item {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .experience-item:hover, .education-item:hover, .project-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+        }
+
+        .experience-item h3, .education-item h3, .project-item h3 {
+            color: #2980b9;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .date {
+            color: #7f8c8d;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: inline-block;
+            background: #ecf0f1;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        .designation {
+            color: #e74c3c;
+            font-weight: 600;
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+
+        ul.tasks {
+            margin-left: 20px;
+            margin-top: 15px;
+        }
+
+        ul.tasks li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .skill-category h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .skill-level {
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        .awards-list, .languages-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .award-item, .language-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #f39c12;
+        }
+
+        .hobbies {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .hobby-tag {
+            background: #3498db;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .hobby-tag:hover {
+            transform: scale(1.1);
+            background: #2980b9;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .linkedin-link {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .linkedin-link:hover {
+            color: #2980b9;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            section {
+                padding: 40px 20px;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SHREE NAVIN ARUMUGAM</h1>
+            <p>Aerospace Materials Engineer | Design & Manufacturing Specialist</p>
+            <div class="contact-info">
+                <div>📧 Shreenavin.a92@gmail.com</div>
+                <div>📱 +33-767241032</div>
+                <div>📍 Albi, France</div>
+                <div>🎂 June 27, 1992</div>
+            </div>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#objective">Objective</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#awards">Awards</a></li>
+            </ul>
+        </nav>
+
+        <section id="objective">
+            <h2>Objective</h2>
+            <div class="objective">
+                After my double master degree, I would like to benefit your organization with my recommended skills and competencies in engineering, manufacturing, design and management. I am confident that it will help me to grow professionally and personally.
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2>Professional Experience</h2>
+            
+            <div class="experience-item">
+                <span class="date">Mar 2019 – Aug 2019</span>
+                <h3>FACHHOCHSCHULE WIENER NEUSTADT, AUSTRIA</h3>
+                <div class="designation">Master Thesis Student</div>
+                <p><strong>Title:</strong> Application of Phase Change Materials for CubeSats</p>
+                <ul class="tasks">
+                    <li>Improving the Thermal stability inside the CubeSat by selecting suitable Phase Change Materials (Paraffin)</li>
+                    <li>Designing of Test setup to characterize the selected Paraffin using CATIA</li>
+                    <li>Characterizing the Paraffin in real-time and Comparing the result with Simulation in ANSYS</li>
+                    <li>Design & Manufacturing of Container to store paraffin in CubeSat</li>
+                    <li>Manufacturing Process: Additive Layer Manufacturing with Aluminium</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <span class="date">Mar 2015 – Aug 2017</span>
+                <h3>TATA CONSULTANCY SERVICES, MUMBAI, INDIA</h3>
+                <div class="designation">System Engineer</div>
+                <ul class="tasks">
+                    <li>Improved customer experience and functionalities of a web application</li>
+                    <li>Implemented projects and followed SDLC (Product Life Cycle)</li>
+                    <li>Programming Language: Assembler | Method: Agile | Environment: IBM Mainframe</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            
+            <div class="education-item">
+                <span class="date">Sep 2017 – Sep 2019</span>
+                <h3>IMT MINES ALBI, FRANCE</h3>
+                <p><strong>Double Master Degree in AEROMAT-INNOVATION</strong></p>
+                <p>Aerospace Material - Design, Manufacturing and Innovation Management</p>
+                <p>Specialization: Aeronautical Structure Manufacturing Process</p>
+                <p><strong>CGPA:</strong> 3.41/4</p>
+            </div>
+
+            <div class="education-item">
+                <span class="date">Feb 2018 – Jun 2018</span>
+                <h3>IMT BUSINESS SCHOOL, EVRY, PARIS, FRANCE</h3>
+                <p><strong>Exchange Program</strong></p>
+                <p>Specialization: Innovation Management</p>
+                <p><strong>Score:</strong> 15.72/20</p>
+            </div>
+
+            <div class="education-item">
+                <span class="date">Aug 2010 – May 2014</span>
+                <h3>SCSVMV UNIVERSITY, KANCHIPURAM, INDIA</h3>
+                <p><strong>Bachelor in Mechanical Engineering</strong></p>
+                <p><strong>CGPA:</strong> 8.5/10</p>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Projects & Trainings</h2>
+            
+            <div class="project-item">
+                <h3>Master Thesis Project</h3>
+                <p>Development of Prototype for Moon Rover for CNES-France using Additive Manufacturing at IMT Mines Albi</p>
+            </div>
+
+            <div class="project-item">
+                <h3>Business Challenge 2018</h3>
+                <p>Completed as one of the Top 25 teams and the only International team in Top 25 at IMT Business School, Evry, France</p>
+            </div>
+
+            <div class="project-item">
+                <h3>Bio-Diesel Production</h3>
+                <p>Preparation of Bio-Diesel using Algae during Bachelor of Engineering at SCSVMV University</p>
+            </div>
+
+            <div class="project-item">
+                <h3>Bio-Lubricant Development</h3>
+                <p>Preparation of Bio-Lubricant using Rapeseed Oil during Bachelor of Engineering at SCSVMV University</p>
+            </div>
+
+            <div class="project-item">
+                <h3>Industrial Trainings</h3>
+                <ul class="tasks">
+                    <li>Structural Analysis of Wheel Arch Mounting Bracket for Truck - Ashok Leyland Technical Centre, Chennai (Jun 2013)</li>
+                    <li>Failure analysis of Steel and Aluminium alloys - ISAE-SUPAERO, France (Feb 2018)</li>
+                    <li>Manufacturing and Testing of structures prepared by Resin Infusion Moulding - ICA, IMT Mines Albi (Feb 2019)</li>
+                    <li>Inplant Training - Integral Coach Factory, Chennai (Jun 2012)</li>
+                    <li>Inplant Training - State Express Transport Corporation, Nagercoil (Dec 2011)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Design Software</h3>
+                    <div class="skill-item">
+                        <span>CAD</span>
+                        <span class="skill-level">Advanced</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>CATIA</span>
+                        <span class="skill-level">Intermediate</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>ABAQUS</span>
+                        <span class="skill-level">Intermediate</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>ANSYS</span>
+                        <span class="skill-level">Intermediate</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <div class="skill-item">
+                        <span>C</span>
+                        <span class="skill-level">Advanced</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>C++</span>
+                        <span class="skill-level">Intermediate</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>JAVA</span>
+                        <span class="skill-level">Intermediate</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>Assembler</span>
+                        <span class="skill-level">Intermediate</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Soft Skills</h3>
+                    <div class="skill-item">
+                        <span>Innovative</span>
+                        <span class="skill-level">✓</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>Leadership</span>
+                        <span class="skill-level">✓</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>Multi-Tasking</span>
+                        <span class="skill-level">✓</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>Team Player</span>
+                        <span class="skill-level">✓</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Languages</h3>
+                    <div class="skill-item">
+                        <span>English</span>
+                        <span class="skill-level">Proficient</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>French</span>
+                        <span class="skill-level">Intermediate (A2)</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>Tamil</span>
+                        <span class="skill-level">Native</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="awards">
+            <h2>Awards & Honors</h2>
+            <div class="awards-list">
+                <div class="award-item">
+                    <h3>🏆 Rastrapathi Award</h3>
+                    <p><strong>2008</strong></p>
+                    <p>The Bharat Scouts and Guides Movement</p>
+                    <p>Presented by: The President of India</p>
+                </div>
+                <div class="award-item">
+                    <h3>🏆 Rajyapurashkar Award</h3>
+                    <p><strong>2007</strong></p>
+                    <p>The Bharat Scouts and Guides Movement</p>
+                    <p>Presented by: The Governor of Tamil Nadu, India</p>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 50px;">Hobbies & Interests</h2>
+            <div class="hobbies">
+                <div class="hobby-tag">Story Writing in Tamil</div>
+                <div class="hobby-tag">Poetry Writing in Tamil</div>
+                <div class="hobby-tag">Technical Meme Creation</div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Connect with me on <a href="https://www.linkedin.com/in/snarumugam/" class="linkedin-link" target="_blank">LinkedIn</a></p>
+            <p>&copy; 2025 Shree Navin Arumugam. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
